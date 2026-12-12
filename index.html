@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <meta
+      name="description"
+      content="Descubre prendas seleccionadas y haz tu pedido por WhatsApp."
+    />
+    <title>Casa Lino — ropa para todos los días</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Casa Lino, inicio">
+        <span class="brand-mark">CL</span>
+        <span>casa lino<span class="brand-period">.</span></span>
+      </a>
+      <nav class="header-actions" aria-label="Acciones">
+        <button class="text-button" id="admin-open" type="button">Administrar</button>
+        <button class="cart-button" id="cart-open" type="button" aria-label="Abrir carrito">
+          Bolsa <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span>ESTILO CON INTENCIÓN</span>
+          <h1>Vestir bien,<br /><em>sentirse mejor.</em></h1>
+          <p>Prendas versátiles para acompañarte en cada momento. Hechas para combinar, listas para disfrutar.</p>
+          <a class="button button-dark" href="#coleccion">Explorar colección <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" role="img" aria-label="Colección de prendas de tonos neutros">
+          <div class="hero-image"></div>
+          <div class="hero-note"><span>01 / 03</span><span>La nueva temporada</span></div>
+          <span class="hero-stamp">menos,<br />mejor.</span>
+        </div>
+        <div class="hero-side-label">TEMPORADA 2026 <span>—</span> COLECCIÓN ESENCIAL</div>
+      </section>
+
+      <section class="collection section-wrap" id="coleccion">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span>SELECCIÓN DE LA CASA</span>
+            <h2>Piezas para <em>quedarse.</em></h2>
+          </div>
+          <p class="section-aside">Una buena prenda no necesita decir demasiado.<br />Solo sentirse como tú.</p>
+        </div>
+        <div class="catalog-tools">
+          <p id="product-count">Cargando colección…</p>
+          <div class="catalog-filters">
+            <label class="sr-only" for="category-filter">Filtrar por categoría</label>
+            <select id="category-filter" aria-label="Filtrar por categoría">
+              <option value="">Todas las piezas</option>
+            </select>
+            <label class="search-box">
+              <span class="sr-only">Buscar productos</span>
+              <input id="product-search" type="search" placeholder="Buscar" />
+              <span aria-hidden="true">⌕</span>
+            </label>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="closing-banner">
+        <div class="closing-inner">
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span>MENOS, PERO MEJOR</span>
+          <h2>Tu estilo.<br /><em>Sin complicaciones.</em></h2>
+          <p>Elige tus favoritos y escríbenos. Nos encantará ayudarte.</p>
+          <a class="button button-light" href="#coleccion">Ver colección <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="closing-mark" aria-hidden="true">CL</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="./"><span class="brand-mark">CL</span><span>casa lino<span class="brand-period">.</span></span></a>
+      <p>Vestir bien, sentirse mejor.</p>
+      <span>© <span id="current-year"></span> Casa Lino</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="dialog" id="cart-dialog">
+      <div class="dialog-head">
+        <div><span class="eyebrow"><span class="eyebrow-line"></span>TUS FAVORITOS</span><h2>Tu bolsa</h2></div>
+        <button class="icon-button" data-close="cart-dialog" aria-label="Cerrar">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-summary">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+        <button class="button button-dark button-full" id="checkout-button" type="button">
+          Finalizar por WhatsApp <span aria-hidden="true">↗</span>
+        </button>
+        <p class="checkout-note">Confirmaremos disponibilidad y detalles contigo.</p>
+      </div>
+    </dialog>
+
+    <dialog class="dialog admin-dialog" id="admin-dialog">
+      <div class="dialog-head">
+        <div><span class="eyebrow"><span class="eyebrow-line"></span>CASA LINO</span><h2 id="admin-title">Acceso de administración</h2></div>
+        <button class="icon-button" data-close="admin-dialog" aria-label="Cerrar">×</button>
+      </div>
+      <p class="dialog-description" id="admin-description">Ingresa con la cuenta autorizada para administrar el catálogo.</p>
+      <form class="admin-login" id="admin-login-form">
+        <label>Correo electrónico<input name="email" type="email" autocomplete="username" required /></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="button button-dark button-full" type="submit">Entrar al panel <span aria-hidden="true">↗</span></button>
+      </form>
+      <section class="admin-panel hidden" id="admin-panel">
+        <div class="admin-panel-heading">
+          <p class="admin-status" id="admin-status">Gestiona las piezas de tu colección.</p>
+          <button class="text-button" id="admin-logout" type="button">Cerrar sesión</button>
+        </div>
+        <form class="product-form" id="product-form">
+          <input name="id" type="hidden" />
+          <label>Nombre<input name="name" maxlength="100" required /></label>
+          <div class="form-row">
+            <label>Precio<input name="price" type="number" min="0" step="0.01" required /></label>
+            <label>Categoría<input name="category" maxlength="60" placeholder="Ej. Camisas" required /></label>
+          </div>
+          <label>Descripción<textarea name="description" rows="3" maxlength="500" required></textarea></label>
+          <label>URL de la foto<input name="image_url" type="url" placeholder="https://…" required /></label>
+          <div class="form-actions">
+            <button class="button button-dark" id="save-product" type="submit">Agregar producto <span aria-hidden="true">+</span></button>
+            <button class="text-button hidden" id="cancel-edit" type="button">Cancelar edición</button>
+          </div>
+        </form>
+        <div class="admin-products" id="admin-products"></div>
+      </section>
+    </dialog>
+  </body>
+</html>
